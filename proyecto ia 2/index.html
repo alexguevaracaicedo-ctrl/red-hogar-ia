@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Red Hogar con IA</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dashboard Red Hogar con IA</h1>
+    <nav>
+      <ul>
+        <li><button onclick="mostrarSeccion('estado')">Estado</button></li>
+        <li><button onclick="mostrarSeccion('dispositivos')">Dispositivos</button></li>
+        <li><button onclick="mostrarSeccion('seguridad')">Seguridad</button></li>
+        <li><button onclick="mostrarSeccion('historial')">Historial</button></li>
+        <li><button onclick="mostrarSeccion('alertas')">Alertas</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Estado -->
+    <section id="estado" class="card visible">
+      <h2>Estado de la Red</h2>
+      <p>Uso actual: <span id="networkUsage">0%</span></p>
+      <canvas id="usageChart"></canvas>
+    </section>
+
+    <!-- Dispositivos -->
+    <section id="dispositivos" class="card hidden">
+      <h2>Dispositivos Conectados</h2>
+      <ul id="deviceList"></ul>
+    </section>
+
+    <!-- Seguridad -->
+    <section id="seguridad" class="card hidden">
+      <h2>Seguridad</h2>
+      <p id="securityStatus">Estado: Seguro ✅</p>
+      <button onclick="bloquearIntruso()">Bloquear intruso</button>
+      <button onclick="toggleParental()">Control parental</button>
+    </section>
+
+    <!-- Historial -->
+    <section id="historial" class="card hidden">
+      <h2>Historial de Consumo</h2>
+      <canvas id="historyChart"></canvas>
+    </section>
+
+    <!-- Alertas -->
+    <section id="alertas" class="card hidden">
+      <h2>Alertas</h2>
+      <ul id="alertsList"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>IA de optimización activa - Modo: <span id="aiMode">Equilibrado</span></p>
+    <button onclick="cambiarModo()">Cambiar modo</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
